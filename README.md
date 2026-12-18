@@ -1,16 +1,48 @@
-# React + Vite
+# Notifications Page
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interactive notifications feed built with React and Tailwind CSS, featuring unread counter tracking, bulk and single mark-as-read actions, and expandable private messages.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Live Unread Counter:** Automatically derives unread notifications count from state.
+- **Mark All as Read:** Updates every notification immutably in one click.
+- **Individual Read State:** Clicking an unread card or username marks it as read, switches the background to white, and removes the unread indicator.
+- **Expandable Messages:** Toggle private message previews (such as `text` entries in `data.json`) with click-to-expand state.
+- **Responsive Layout:** Centered card container with adaptive spacing and avatars across mobile and desktop viewports.
 
-## React Compiler
+## Project Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```text
+src/
+├── components/
+│   ├── Header.jsx
+│   └── NotificationItem.jsx
+├── data.json
+└── App.jsx
+```
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+3. Build for production:
+
+   ```bash
+   npm run build
+   ```
+
+## State & Data Flow
+
+- `App.jsx` owns `notifications` state initialized from `data.json`, computes `unreadCount`, and passes `markAllAsRead` and `markAsRead` down via props.
+- `Header.jsx` renders `unreadCount` and triggers `onMarkAllRead`.
+- `NotificationItem.jsx` manages local `isCommentOpen` state, handles read-state clicks, and stops event propagation on nested toggle interactions.
